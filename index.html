@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>You're Invited | Debut Celebration</title>
+
+  <!-- ===================================================================
+       FONTS
+       'Great Vibes'      -> elegant script font (used for big flourish text)
+       'Playfair Display' -> elegant serif font (used for headings)
+       'Quicksand'        -> soft rounded body font (used for paragraphs/UI)
+       Want different fonts? Swap the family names below AND in style.css
+       wherever you see /* EDIT FONT HERE */
+  =================================================================== -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- =================================================================
+       AMBIENT BACKGROUND GLOW
+       Soft floral-colored light blobs that drift behind everything.
+       Purely decorative — safe to leave alone.
+  ================================================================== -->
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="glow glow--1"></span>
+    <span class="glow glow--2"></span>
+    <span class="glow glow--3"></span>
+  </div>
+
+  <!-- Replace dancer asset here -->
+  <div class="waltz-dancers paused" id="waltzDancers" aria-hidden="true">
+    <svg class="dancer-couple" viewBox="0 0 620 520" role="img">
+      <ellipse class="dance-shadow" cx="312" cy="468" rx="190" ry="22"/>
+
+      <g class="silhouette-couple">
+        <path class="lady-silhouette" d="M244 91c-18-4-39 5-49 22-11 0-22 8-26 19-11 5-17 15-14 26 3 10 13 14 23 14-4 11-15 16-28 14 9 11 23 15 37 11-8 14-23 22-41 20 19 16 42 17 64 5 18 21 38 33 58 38l2 137c-13 27-11 53 6 74-16 10-27 9-42-1-5 13-18 20-37 17-10 14-25 18-45 13-11-17-30-25-56-25-50 0-72-41-117-36 10-37 44-61 91-68-47-22-91-8-127 29 4-54 47-89 119-89 55 0 91 6 137-22 16-10 32-18 48-24-31-20-51-51-59-92-14-3-25-11-28-24-3-16 9-29 26-28 7-22 25-36 50-31zm19 58c12 3 22 9 29 18l103-90c24-21 31-40 40-39 7 1 4 12-4 25l-89 139c-10 16-28 25-47 23-2 45-1 88 4 132 6 49 18 83 49 101-24 18-58 20-92 11-24-7-39-27-41-54l-6-144c-34-10-55-42-58-79 26-4 55-18 84-43 8-4 17-4 28 0z"/>
+
+        <path class="lady-leg" d="M222 401c0 30-2 58-9 82 14 10 28 16 43 17 11 0 21-3 29-9-23-11-29-39-22-90z"/>
+        <path class="lady-shoe" d="M214 483c-12 15-20 30-22 45 19 3 36-6 46-24z"/>
+
+        <path class="man-silhouette" d="M429 78c-8 5-13 14-12 25-13 0-23 10-23 23 0 14 12 26 27 28 8 20 23 35 45 43-10 31-18 60-23 88l42 4c18 1 28-11 32-31 14-61-3-109-48-143 13-16 10-36-8-45-11-6-23-3-32 8zm-20 86c-16 3-31 12-45 27l-63 0c-21 0-39 8-53 23l10 34c20-10 40-14 61-11l57 8c15 2 27-2 39-12l26-22c-9-18-19-34-32-47zm29 117c-10 35-18 66-24 94-6 29 4 48 31 57l45 15 6-34-32-19 29-82zm57 39 36 105 61 47c12 9 24 13 38 12l6-34-50-16-49-93z"/>
+
+        <path class="man-arm-raised" d="M406 83c-20 4-37 18-50 40l-46 77c-8 13-3 27 10 34 13 6 27 2 35-10l63-99c7-12 13-15 27-18l3-22c-13-5-27-5-42-2z"/>
+        <path class="hands" d="M425 71c17-14 34-19 53-16-10 10-14 19-12 28 3 15 16 23 34 24-18 16-39 16-61 1-13-8-18-20-14-37z"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="opening-scene" id="openingScene" aria-hidden="true">
+    <div class="opening-sparkles">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <div class="opening-card">
+      <div class="opening-card__back"></div>
+      <div class="opening-card__flap opening-card__flap--top"></div>
+      <div class="opening-card__flap opening-card__flap--left"></div>
+      <div class="opening-card__flap opening-card__flap--right"></div>
+      <div class="opening-card__seal">18</div>
+      <div class="opening-card__letter">
+        <span>You're Invited</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       FLOATING BUTTERFLIES (ambient, visible behind every page)
+       Each butterfly is just two wing paths + a body line.
+       Want more/fewer butterflies? Copy/remove a whole
+       <div class="butterfly butterfly--N">...</div> block.
+       Want a different butterfly color? See /* EDIT COLORS HERE */
+       in style.css under ".wing path".
+  ================================================================== -->
+  <div class="butterflies-layer" aria-hidden="true">
+
+    <div class="butterfly butterfly--1">
+      <svg class="butterfly-svg" viewBox="0 0 100 80">
+        <g class="wing wing--left"><path d="M50,40 C28,-4 -6,8 4,36 C-4,58 30,56 50,40 Z"/></g>
+        <g class="wing wing--right"><path d="M50,40 C72,-4 106,8 96,36 C104,58 70,56 50,40 Z"/></g>
+        <line class="butterfly-body" x1="50" y1="18" x2="50" y2="62"/>
+      </svg>
+    </div>
+
+    <div class="butterfly butterfly--2">
+      <svg class="butterfly-svg" viewBox="0 0 100 80">
+        <g class="wing wing--left"><path d="M50,40 C28,-4 -6,8 4,36 C-4,58 30,56 50,40 Z"/></g>
+        <g class="wing wing--right"><path d="M50,40 C72,-4 106,8 96,36 C104,58 70,56 50,40 Z"/></g>
+        <line class="butterfly-body" x1="50" y1="18" x2="50" y2="62"/>
+      </svg>
+    </div>
+
+    <div class="butterfly butterfly--3">
+      <svg class="butterfly-svg" viewBox="0 0 100 80">
+        <g class="wing wing--left"><path d="M50,40 C28,-4 -6,8 4,36 C-4,58 30,56 50,40 Z"/></g>
+        <g class="wing wing--right"><path d="M50,40 C72,-4 106,8 96,36 C104,58 70,56 50,40 Z"/></g>
+        <line class="butterfly-body" x1="50" y1="18" x2="50" y2="62"/>
+      </svg>
+    </div>
+
+    <div class="butterfly butterfly--4">
+      <svg class="butterfly-svg" viewBox="0 0 100 80">
+        <g class="wing wing--left"><path d="M50,40 C28,-4 -6,8 4,36 C-4,58 30,56 50,40 Z"/></g>
+        <g class="wing wing--right"><path d="M50,40 C72,-4 106,8 96,36 C104,58 70,56 50,40 Z"/></g>
+        <line class="butterfly-body" x1="50" y1="18" x2="50" y2="62"/>
+      </svg>
+    </div>
+
+    <div class="butterfly butterfly--5">
+      <svg class="butterfly-svg" viewBox="0 0 100 80">
+        <g class="wing wing--left"><path d="M50,40 C28,-4 -6,8 4,36 C-4,58 30,56 50,40 Z"/></g>
+        <g class="wing wing--right"><path d="M50,40 C72,-4 106,8 96,36 C104,58 70,56 50,40 Z"/></g>
+        <line class="butterfly-body" x1="50" y1="18" x2="50" y2="62"/>
+      </svg>
+    </div>
+
+    <div class="butterfly butterfly--6">
+      <svg class="butterfly-svg" viewBox="0 0 100 80">
+        <g class="wing wing--left"><path d="M50,40 C28,-4 -6,8 4,36 C-4,58 30,56 50,40 Z"/></g>
+        <g class="wing wing--right"><path d="M50,40 C72,-4 106,8 96,36 C104,58 70,56 50,40 Z"/></g>
+        <line class="butterfly-body" x1="50" y1="18" x2="50" y2="62"/>
+      </svg>
+    </div>
+
+  </div>
+
+  <!-- =================================================================
+       FALLING PETALS
+       This container starts empty — script.js fills it with petal
+       divs on a timer and removes them after they fall.
+  ================================================================== -->
+  <div class="petals-container" id="petalsContainer" aria-hidden="true"></div>
+
+  <!-- =================================================================
+       CONFETTI (used on the RSVP page when the RSVP button is clicked)
+  ================================================================== -->
+  <div class="confetti-container" id="confettiContainer" aria-hidden="true"></div>
+  <div class="music-particles" id="musicParticles" aria-hidden="true"></div>
+
+  <div class="rsvp-popup" id="rsvpPopup" role="status" aria-live="polite" aria-hidden="true">
+    Saved the date!
+  </div>
+
+  <!-- =================================================================
+       BACKGROUND MUSIC (OPTIONAL)
+       1. Drop an mp3 file into your project folder (e.g. /assets/music.mp3)
+       2. Uncomment the <source> line below and update the path
+       3. The little note button (bottom-right) will play/pause it
+  ================================================================== -->
+  <audio id="bgMusic" loop preload="auto"></audio>
+
+  <button id="musicToggle" class="music-toggle music-disc paused" type="button" aria-label="Play background music" title="Play background music">
+    <span class="music-disc__rings" aria-hidden="true"></span>
+    <span class="music-disc__center" aria-hidden="true">
+      <svg class="music-disc__play" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M8 5v14l11-7z"/>
+      </svg>
+      <svg class="music-disc__pause" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M7 5h4v14H7zM13 5h4v14h-4z"/>
+      </svg>
+    </span>
+  </button>
+
+  <!-- =================================================================
+       PAGE DOT NAVIGATION (lets a guest jump between pages directly)
+  ================================================================== -->
+  <nav class="page-dots" aria-label="Invitation page navigation">
+    <button class="dot dot--active" data-goto="1" aria-label="Go to opening page"></button>
+    <button class="dot" data-goto="2" aria-label="Go to celebrant introduction"></button>
+    <button class="dot" data-goto="3" aria-label="Go to event details"></button>
+    <button class="dot" data-goto="4" aria-label="Go to countdown and RSVP"></button>
+  </nav>
+
+  <main id="app">
+
+    <!-- =================================================================
+         PAGE 1 — OPENING INVITATION
+    ================================================================== -->
+    <section id="page1" class="page page--active" data-page="1" aria-hidden="false">
+      <div class="page-content stagger hero-content">
+
+        <p class="eyebrow">A Milestone Celebration</p>
+
+        <!-- EDIT TITLE TEXT HERE -->
+        <h1 class="hero-title">You Are Invited</h1>
+
+        <!-- EDIT SUBTITLE TEXT HERE -->
+        <p class="hero-subtitle">To a Special Debut Celebration</p>
+
+        <div class="divider">
+          <svg viewBox="0 0 200 30" class="divider-svg">
+            <line x1="0" y1="15" x2="68" y2="15"/>
+            <path d="M86,15 Q92,3 98,15 Q104,3 110,15"/>
+            <circle cx="100" cy="15" r="4"/>
+            <line x1="132" y1="15" x2="200" y2="15"/>
+          </svg>
+        </div>
+
+        <!-- EDIT BUTTON TEXT HERE -->
+        <button class="btn btn--primary btn--open" data-next="2">
+          <span>Click to Open Invitation</span>
+        </button>
+
+      </div>
+    </section>
+
+    <!-- =================================================================
+         PAGE 2 — CELEBRANT INTRODUCTION
+    ================================================================== -->
+    <section id="page2" class="page" data-page="2" aria-hidden="true">
+      <div class="page-content stagger intro-content">
+
+        <div class="photo-frame">
+          <!-- corner flourishes -->
+          <svg class="corner-flourish corner-flourish--tl" viewBox="0 0 100 100"><path d="M5,95 Q5,40 40,30 Q70,20 95,5"/><circle cx="40" cy="30" r="5"/><circle cx="58" cy="20" r="3"/></svg>
+          <svg class="corner-flourish corner-flourish--tr" viewBox="0 0 100 100"><path d="M5,95 Q5,40 40,30 Q70,20 95,5"/><circle cx="40" cy="30" r="5"/><circle cx="58" cy="20" r="3"/></svg>
+          <svg class="corner-flourish corner-flourish--bl" viewBox="0 0 100 100"><path d="M5,95 Q5,40 40,30 Q70,20 95,5"/><circle cx="40" cy="30" r="5"/><circle cx="58" cy="20" r="3"/></svg>
+          <svg class="corner-flourish corner-flourish--br" viewBox="0 0 100 100"><path d="M5,95 Q5,40 40,30 Q70,20 95,5"/><circle cx="40" cy="30" r="5"/><circle cx="58" cy="20" r="3"/></svg>
+
+          <div class="photo-frame__inner">
+            <!--
+              EDIT PHOTO SOURCE HERE:
+              Delete the .photo-placeholder div below and replace it with:
+              <img src="assets/celebrant.jpg" alt="Celebrant Name" class="photo-frame__img">
+            -->
+            <div class="photo-placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1">
+                <circle cx="12" cy="12" r="2.6"/>
+                <path d="M12 2c1 2-1 4 0 6M12 22c1-2-1-4 0-6M2 12c2-1 4 1 6 0M22 12c-2 1-4-1-6 0M5 5c2 0 3 2 4 4M19 5c-2 0-3 2-4 4M5 19c2 0 3-2 4-4M19 19c-2 0-3-2-4-4"/>
+              </svg>
+              <span>Celebrant's Photo</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- EDIT NAME HERE -->
+        <h2 class="celebrant-name">Pong Magsipoc</h2>
+
+        <!-- EDIT AGE TEXT HERE -->
+        <p class="celebrant-age">Turning <span>18</span></p>
+
+        <!-- EDIT BIRTHDAY DATE HERE -->
+        <p class="celebrant-date">Month Day, Year</p>
+
+        <!-- EDIT WELCOME MESSAGE HERE -->
+        <p class="celebrant-message">Join us as we celebrate this special milestone.</p>
+
+        <div class="nav-buttons">
+          <button class="btn btn--ghost" data-prev="1">Back</button>
+          <button class="btn btn--primary" data-next="3">Event Details</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =================================================================
+         PAGE 3 — EVENT DETAILS
+    ================================================================== -->
+    <section id="page3" class="page" data-page="3" aria-hidden="true">
+      <div class="page-content stagger details-content">
+
+        <h2 class="section-title">Event Details</h2>
+        <div class="divider">
+          <svg viewBox="0 0 200 30" class="divider-svg">
+            <line x1="0" y1="15" x2="68" y2="15"/>
+            <path d="M86,15 Q92,3 98,15 Q104,3 110,15"/>
+            <circle cx="100" cy="15" r="4"/>
+            <line x1="132" y1="15" x2="200" y2="15"/>
+          </svg>
+        </div>
+
+        <div class="details-card">
+
+          <div class="detail-grid">
+
+            <div class="detail-item">
+              <span class="detail-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/></svg>
+              </span>
+              <h3>Date</h3>
+              <!-- EDIT DATE HERE -->
+              <p>Month Day, Year</p>
+            </div>
+
+            <div class="detail-item">
+              <span class="detail-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+              </span>
+              <h3>Time</h3>
+              <!-- EDIT TIME HERE -->
+              <p>6:00 PM</p>
+            </div>
+
+            <div class="detail-item">
+              <span class="detail-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s7-7.5 7-12a7 7 0 1 0-14 0c0 4.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
+              </span>
+              <h3>Venue</h3>
+              <!-- EDIT VENUE HERE -->
+              <p>Event Place</p>
+            </div>
+
+            <div class="detail-item">
+              <span class="detail-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2l1.8 5.6L19 9l-5.2 1.6L12 16l-1.8-5.4L5 9l5.2-1.4L12 2z"/></svg>
+              </span>
+              <h3>Dress Code</h3>
+              <!-- EDIT DRESS CODE HERE -->
+              <p>Formal Pastel</p>
+            </div>
+
+            <div class="detail-item detail-item--full">
+              <span class="detail-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+              </span>
+              <h3>RSVP</h3>
+              <!-- EDIT RSVP CONTACT HERE -->
+              <p>name@email.com &nbsp;|&nbsp; 0900-000-0000</p>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="nav-buttons">
+          <button class="btn btn--ghost" data-prev="2">Back</button>
+          <button class="btn btn--primary" data-next="4">Countdown</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =================================================================
+         PAGE 4 — COUNTDOWN + RSVP
+    ================================================================== -->
+    <section id="page4" class="page" data-page="4" aria-hidden="true">
+      <div class="page-content stagger countdown-content">
+
+        <h2 class="section-title">Counting Down</h2>
+
+        <!-- Countdown updates automatically in script.js. Edit the target
+             date there (look for EVENT_DATE) — not here. -->
+        <div class="countdown" id="countdown">
+          <div class="countdown__item">
+            <span class="countdown__number" id="cdDays">00</span>
+            <span class="countdown__label">Days</span>
+          </div>
+          <div class="countdown__item">
+            <span class="countdown__number" id="cdHours">00</span>
+            <span class="countdown__label">Hours</span>
+          </div>
+          <div class="countdown__item">
+            <span class="countdown__number" id="cdMins">00</span>
+            <span class="countdown__label">Minutes</span>
+          </div>
+          <div class="countdown__item">
+            <span class="countdown__number" id="cdSecs">00</span>
+            <span class="countdown__label">Seconds</span>
+          </div>
+        </div>
+
+        <!-- EDIT FINAL MESSAGE HERE -->
+        <p class="final-message">We can't wait to celebrate with you!</p>
+
+        <div class="cta-buttons">
+          <!-- RSVP link/email is set in script.js — look for RSVP_EMAIL -->
+          <button class="btn btn--primary" id="rsvpBtn">RSVP Now</button>
+          <button class="btn btn--ghost" id="restartBtn">Back to Start</button>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

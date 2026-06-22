@@ -1,0 +1,1526 @@
+/* =====================================================================
+   DEBUT INVITATION — STYLESHEET
+   Theme: Floral + Butterfly | Soft, dreamy, feminine, luxurious
+
+   QUICK EDIT GUIDE
+   - Colors  -> see the :root block right below ("EDIT COLORS HERE")
+   - Fonts   -> see the :root block right below ("EDIT FONT HERE")
+   - Text content lives in index.html (look for HTML comments there)
+   ===================================================================== */
+
+:root {
+
+  /* ===================== EDIT COLORS HERE =========================
+     Change any hex code below and the entire site updates automatically.
+     ================================================================= */
+  --dusty-rose: #D8A7B1;   /* Edit main color here */
+  --blush-pink: #F8D7DA;   /* Edit secondary color here */
+  --cream:      #FFF8F0;   /* Edit background color here */
+  --sage-green: #B7C4A8;   /* Edit accent color here */
+  --gold:       #D4AF37;   /* Edit gold accent here */
+
+  /* Supporting neutrals, derived to stay in harmony with the palette above */
+  --text-dark:  #5B3A4A;
+  --text-muted: #8C6B76;
+  --white:      #FFFFFF;
+
+  /* Friendly aliases used throughout this file — no need to touch these,
+     just edit the 5 colors above and everything below follows along. */
+  --primary:      var(--dusty-rose);
+  --secondary:    var(--blush-pink);
+  --bg:           var(--cream);
+  --accent-green: var(--sage-green);
+  --accent-gold:  var(--gold);
+
+  /* ===================== EDIT FONT HERE ============================
+     display = headings | script = flourish/cursive text | body = paragraphs
+     Don't forget to also update the Google Fonts <link> in index.html
+     if you swap these out for different font families.
+     ================================================================= */
+  --font-display: 'Playfair Display', serif;
+  --font-script:  'Great Vibes', cursive;
+  --font-body:    'Quicksand', sans-serif;
+
+  /* Motion timing — used for every transition/animation on the site */
+  --ease-out:     cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out:  cubic-bezier(0.77, 0, 0.175, 1);
+  --speed-fast:   200ms;
+  --speed-medium: 500ms;
+  --speed-slow:   800ms;
+  --page-transition-duration: 1600ms; /* EDIT transition duration here */
+  --music-disc-speed: 4.8s; /* EDIT music disc rotation speed here */
+
+  /* Shape & depth */
+  --radius-soft:   24px;
+  --radius-pill:   999px;
+  --shadow-soft:   0 20px 50px -20px rgba(91, 58, 74, 0.35);
+  --shadow-button: 0 10px 25px -8px rgba(212, 175, 55, 0.55);
+}
+
+/* =====================================================================
+   RESET & BASE
+   ===================================================================== */
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body); /* EDIT FONT HERE for body text */
+  background: var(--bg);
+  color: var(--text-dark);
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.is-transitioning {
+  cursor: wait;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(255, 255, 255, .78), transparent 28%),
+    linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, .45) 48%, transparent 78%);
+}
+
+body.is-transitioning::after {
+  animation: cinematicCurtain var(--page-transition-duration) var(--ease-out) both;
+}
+
+body.playing .ambient-bg {
+  filter: blur(1.5px) saturate(1.08);
+}
+
+body.playing .butterfly {
+  filter: drop-shadow(0 0 10px rgba(212, 175, 55, .4));
+}
+
+body.paused .petals-container,
+body.paused .music-particles {
+  opacity: .28;
+}
+
+body.paused .glow,
+body.paused .butterfly,
+body.paused .wing,
+body.paused .petal,
+body.paused .music-sparkle {
+  animation-play-state: paused;
+}
+
+body.playing .glow,
+body.playing .butterfly,
+body.playing .wing,
+body.playing .petal,
+body.playing .music-sparkle {
+  animation-play-state: running;
+}
+
+@keyframes cinematicCurtain {
+  0%   { opacity: 0; transform: scale(1.12); filter: blur(16px); }
+  36%  { opacity: .95; transform: scale(1.02); filter: blur(4px); }
+  100% { opacity: 0; transform: scale(1); filter: blur(0); }
+}
+
+img { max-width: 100%; display: block; }
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 3px;
+}
+
+/* =====================================================================
+   AMBIENT BACKGROUND GLOW
+   Soft drifting color blobs behind everything — purely decorative.
+   ===================================================================== */
+.ambient-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: .55;
+  animation: driftGlow 18s var(--ease-in-out) infinite alternate;
+}
+
+.glow--1 { width: 380px; height: 380px; top: -120px;  left: -100px; background: var(--secondary); }
+.glow--2 { width: 420px; height: 420px; bottom: -160px; right: -120px; background: var(--primary); animation-duration: 22s; }
+.glow--3 { width: 300px; height: 300px; top: 40%; left: 50%; background: var(--accent-green); opacity: .35; animation-duration: 26s; }
+
+@keyframes driftGlow {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(40px, -30px) scale(1.15); }
+}
+
+/* =====================================================================
+   OPENING SCENE
+   Full-screen envelope reveal shown when the invitation is opened.
+   ===================================================================== */
+.opening-scene {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  perspective: 1400px;
+}
+
+.opening-scene::before,
+.opening-scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.opening-scene::before {
+  background:
+    radial-gradient(circle at 50% 46%, rgba(255, 255, 255, .95), transparent 28%),
+    radial-gradient(circle at 50% 50%, rgba(248, 215, 218, .9), rgba(216, 167, 177, .5) 42%, rgba(255, 248, 240, .86) 70%);
+}
+
+.opening-scene::after {
+  background: linear-gradient(115deg, transparent 24%, rgba(255, 255, 255, .9) 48%, transparent 72%);
+  transform: translateX(-120%) skewX(-14deg);
+}
+
+body.invitation-opening .opening-scene {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+body.invitation-opening .opening-scene::before {
+  animation: openingSceneGlow 4300ms var(--ease-out) both;
+}
+
+body.invitation-opening .opening-scene::after {
+  animation: openingSceneSweep 2100ms var(--ease-out) both 1350ms;
+}
+
+.opening-card {
+  position: relative;
+  z-index: 2;
+  width: min(420px, 78vw);
+  aspect-ratio: 1.35 / 1;
+  transform-style: preserve-3d;
+  filter: drop-shadow(0 28px 40px rgba(91, 58, 74, .28));
+  opacity: 0;
+}
+
+body.invitation-opening .opening-card {
+  animation: openingCardRise 4300ms var(--ease-out) both;
+}
+
+.opening-card__back,
+.opening-card__flap,
+.opening-card__letter {
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+}
+
+.opening-card__back {
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, .88), rgba(248, 215, 218, .95)),
+    var(--secondary);
+  border: 1px solid rgba(212, 175, 55, .42);
+}
+
+.opening-card__flap {
+  background: linear-gradient(145deg, var(--bg), var(--secondary));
+  border: 1px solid rgba(212, 175, 55, .3);
+  transform-origin: center;
+  backface-visibility: hidden;
+}
+
+.opening-card__flap--top {
+  clip-path: polygon(0 0, 100% 0, 50% 58%);
+  transform-origin: top center;
+}
+
+.opening-card__flap--left {
+  clip-path: polygon(0 0, 54% 50%, 0 100%);
+  transform-origin: left center;
+}
+
+.opening-card__flap--right {
+  clip-path: polygon(100% 0, 46% 50%, 100% 100%);
+  transform-origin: right center;
+}
+
+body.invitation-opening .opening-card__flap--top {
+  animation: openTopFlap 2200ms var(--ease-out) both 900ms;
+}
+
+body.invitation-opening .opening-card__flap--left {
+  animation: openLeftFlap 2200ms var(--ease-out) both 1150ms;
+}
+
+body.invitation-opening .opening-card__flap--right {
+  animation: openRightFlap 2200ms var(--ease-out) both 1150ms;
+}
+
+.opening-card__seal {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 5;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle at 35% 30%, #ffe8a8, var(--accent-gold));
+  color: var(--white);
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 700;
+  box-shadow: 0 12px 28px -12px rgba(91, 58, 74, .55);
+}
+
+body.invitation-opening .opening-card__seal {
+  animation: sealBreak 1500ms var(--ease-out) both 950ms;
+}
+
+.opening-card__letter {
+  inset: 10% 11%;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, .92);
+  border: 1px solid rgba(212, 175, 55, .25);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .75);
+  transform: translateY(38%) scale(.88);
+}
+
+.opening-card__letter span {
+  font-family: var(--font-script);
+  font-size: clamp(2.3rem, 9vw, 4.4rem);
+  color: var(--primary);
+  text-shadow: 0 8px 24px rgba(216, 167, 177, .38);
+}
+
+body.invitation-opening .opening-card__letter {
+  animation: letterReveal 2600ms var(--ease-out) both 1500ms;
+}
+
+.opening-sparkles {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+
+.opening-sparkles span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent-gold);
+  opacity: 0;
+  box-shadow: 0 0 18px rgba(212, 175, 55, .75);
+}
+
+.opening-sparkles span:nth-child(1) { --spark-x: -190px; --spark-y: -120px; }
+.opening-sparkles span:nth-child(2) { --spark-x: 170px; --spark-y: -90px; background: var(--white); }
+.opening-sparkles span:nth-child(3) { --spark-x: -150px; --spark-y: 120px; background: var(--primary); }
+.opening-sparkles span:nth-child(4) { --spark-x: 190px; --spark-y: 130px; }
+.opening-sparkles span:nth-child(5) { --spark-x: 0px; --spark-y: -180px; background: var(--white); }
+.opening-sparkles span:nth-child(6) { --spark-x: 0px; --spark-y: 180px; background: var(--primary); }
+
+body.invitation-opening .opening-sparkles span {
+  animation: sparkleBurst 1900ms var(--ease-out) both 1750ms;
+}
+
+@keyframes openingSceneGlow {
+  0%   { opacity: 0; transform: scale(.75); }
+  16%  { opacity: 1; transform: scale(1); }
+  78%  { opacity: 1; transform: scale(1.08); }
+  100% { opacity: 0; transform: scale(1.42); }
+}
+
+@keyframes openingSceneSweep {
+  0%   { opacity: 0; transform: translateX(-120%) skewX(-14deg); }
+  25%  { opacity: .85; }
+  100% { opacity: 0; transform: translateX(120%) skewX(-14deg); }
+}
+
+@keyframes openingCardRise {
+  0% {
+    opacity: 0;
+    transform: translateY(90px) scale(.72) rotateX(22deg);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotateX(0);
+  }
+  78% {
+    opacity: 1;
+    transform: translateY(-8px) scale(1.04) rotateX(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-80px) scale(1.22) rotateX(-12deg);
+  }
+}
+
+@keyframes openTopFlap {
+  0%, 22% { transform: rotateX(0); }
+  100%   { transform: rotateX(178deg); }
+}
+
+@keyframes openLeftFlap {
+  0%, 15% { transform: rotateY(0); }
+  100%   { transform: rotateY(-118deg); }
+}
+
+@keyframes openRightFlap {
+  0%, 15% { transform: rotateY(0); }
+  100%   { transform: rotateY(118deg); }
+}
+
+@keyframes sealBreak {
+  0%   { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  42%  { opacity: 1; transform: translate(-50%, -50%) scale(1.16); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(2.4) rotate(24deg); }
+}
+
+@keyframes letterReveal {
+  0%, 22% {
+    opacity: .45;
+    transform: translateY(38%) scale(.88);
+  }
+  72% {
+    opacity: 1;
+    transform: translateY(-16%) scale(1.02);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-44%) scale(1.14);
+  }
+}
+
+@keyframes sparkleBurst {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(.2);
+  }
+  34% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--spark-x)), calc(-50% + var(--spark-y))) scale(1.8);
+  }
+}
+
+/* =====================================================================
+   FLOATING BUTTERFLIES
+   Ambient layer visible behind every page. Each one flutters its wings
+   while drifting along its own loose flight path.
+   ===================================================================== */
+.butterflies-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.butterfly {
+  position: absolute;
+  width: 46px;
+  height: auto;
+  will-change: transform;
+}
+
+.butterfly-svg { width: 100%; height: 100%; overflow: visible; }
+
+/* EDIT COLORS HERE to change butterfly wing colors */
+.wing path { fill: var(--primary); opacity: .85; }
+.butterfly--2 .wing path, .butterfly--5 .wing path { fill: var(--accent-gold); }
+.butterfly--3 .wing path, .butterfly--6 .wing path { fill: var(--accent-green); }
+
+.butterfly-body { stroke: var(--text-dark); stroke-width: 2; stroke-linecap: round; opacity: .5; }
+
+.wing {
+  transform-origin: 50px 40px;
+  animation: flutter .5s ease-in-out infinite;
+}
+
+@keyframes flutter {
+  0%, 100% { transform: scaleX(1); }
+  50%      { transform: scaleX(.45); }
+}
+
+/* Six different flight paths so the butterflies don't move in sync.
+   EDIT ANIMATIONS HERE — tweak the top/left starting position, the
+   keyframes below, or the animation-duration to change how each flies. */
+.butterfly--1 { top: 15%; left: 8%;  animation: fly1 16s var(--ease-in-out) infinite; }
+.butterfly--2 { top: 65%; left: 80%; width: 34px; animation: fly2 19s var(--ease-in-out) infinite; animation-delay: -4s; }
+.butterfly--3 { top: 30%; left: 70%; width: 38px; animation: fly3 21s var(--ease-in-out) infinite; animation-delay: -9s; }
+.butterfly--4 { top: 75%; left: 15%; animation: fly4 17s var(--ease-in-out) infinite; animation-delay: -2s; }
+.butterfly--5 { top: 10%; left: 60%; width: 30px; animation: fly5 23s var(--ease-in-out) infinite; animation-delay: -12s; }
+.butterfly--6 { top: 50%; left: 40%; width: 40px; animation: fly6 20s var(--ease-in-out) infinite; animation-delay: -6s; }
+
+body.is-transitioning .ambient-bg {
+  animation: backgroundParallax var(--page-transition-duration) var(--ease-out) both;
+}
+
+body.is-transitioning .butterflies-layer {
+  animation: foregroundParallax var(--page-transition-duration) var(--ease-out) both;
+}
+
+@keyframes backgroundParallax {
+  0%   { transform: scale(1) translateY(0); filter: blur(0); }
+  42%  { transform: scale(1.08) translateY(-14px); filter: blur(3px); }
+  100% { transform: scale(1) translateY(0); filter: blur(0); }
+}
+
+@keyframes foregroundParallax {
+  0%   { transform: scale(1) translateY(0); opacity: 1; }
+  42%  { transform: scale(1.18) translateY(-36px); opacity: .72; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.waltz-dancers {
+  position: fixed;
+  inset: auto 0 7vh;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  opacity: .2;
+  mix-blend-mode: multiply;
+}
+
+.dancer-couple {
+  width: min(640px, 92vw);
+  height: auto;
+  overflow: visible;
+  transform-origin: 50% 80%;
+  animation: waltzSway 7.5s ease-in-out infinite;
+  animation-play-state: running;
+}
+
+.silhouette-couple {
+  fill: var(--text-dark);
+}
+
+.lady-silhouette {
+  transform-origin: 43% 54%;
+  animation: ladyWaltz 7.5s ease-in-out infinite;
+  animation-play-state: running;
+}
+
+.man-silhouette,
+.man-arm-raised,
+.hands {
+  transform-origin: 70% 56%;
+  animation: manWaltz 7.5s ease-in-out infinite;
+  animation-play-state: running;
+}
+
+.lady-leg,
+.lady-shoe {
+  transform-origin: 38% 82%;
+  animation: dressFloat 7.5s ease-in-out infinite;
+  animation-play-state: running;
+}
+
+.waltz-dancers.playing .dancer-couple,
+.waltz-dancers.playing .lady-silhouette,
+.waltz-dancers.playing .man-silhouette,
+.waltz-dancers.playing .man-arm-raised,
+.waltz-dancers.playing .hands,
+.waltz-dancers.playing .lady-leg,
+.waltz-dancers.playing .lady-shoe {
+  animation-play-state: running;
+}
+
+.waltz-dancers.paused .dancer-couple,
+.waltz-dancers.paused .lady-silhouette,
+.waltz-dancers.paused .man-silhouette,
+.waltz-dancers.paused .man-arm-raised,
+.waltz-dancers.paused .hands,
+.waltz-dancers.paused .lady-leg,
+.waltz-dancers.paused .lady-shoe {
+  animation-play-state: paused;
+}
+
+.dance-shadow {
+  fill: rgba(91, 58, 74, .16);
+}
+
+@keyframes waltzSway {
+  0%, 100% { transform: translateX(-12px) rotate(-3deg) scale(1); }
+  35%      { transform: translateX(10px) rotate(2.5deg) scale(1.035); }
+  65%      { transform: translateX(18px) rotate(4deg) scale(1.02); }
+}
+
+@keyframes ladyWaltz {
+  0%, 100% { transform: translateX(-8px) rotate(-1.5deg); }
+  50%      { transform: translateX(8px) rotate(2deg); }
+}
+
+@keyframes manWaltz {
+  0%, 100% { transform: translateX(8px) rotate(1.5deg); }
+  50%      { transform: translateX(-5px) rotate(-1.5deg); }
+}
+
+@keyframes dressFloat {
+  0%, 100% { transform: translateX(-4px) rotate(-1deg); }
+  50%      { transform: translateX(6px) rotate(2deg); }
+}
+
+@keyframes fly1 {
+  0%   { transform: translate(0,0) rotate(0deg); }
+  20%  { transform: translate(60px,-40px) rotate(10deg); }
+  40%  { transform: translate(120px,20px) rotate(-8deg); }
+  60%  { transform: translate(70px,90px) rotate(6deg); }
+  80%  { transform: translate(-30px,40px) rotate(-4deg); }
+  100% { transform: translate(0,0) rotate(0deg); }
+}
+@keyframes fly2 {
+  0%   { transform: translate(0,0) rotate(0deg); }
+  25%  { transform: translate(-80px,-50px) rotate(-12deg); }
+  50%  { transform: translate(-140px,10px) rotate(8deg); }
+  75%  { transform: translate(-60px,70px) rotate(-6deg); }
+  100% { transform: translate(0,0) rotate(0deg); }
+}
+@keyframes fly3 {
+  0%   { transform: translate(0,0) rotate(0deg); }
+  30%  { transform: translate(-50px,60px) rotate(10deg); }
+  60%  { transform: translate(-110px,-30px) rotate(-10deg); }
+  100% { transform: translate(0,0) rotate(0deg); }
+}
+@keyframes fly4 {
+  0%   { transform: translate(0,0) rotate(0deg); }
+  20%  { transform: translate(50px,-60px) rotate(8deg); }
+  45%  { transform: translate(100px,-10px) rotate(-6deg); }
+  70%  { transform: translate(40px,50px) rotate(8deg); }
+  100% { transform: translate(0,0) rotate(0deg); }
+}
+@keyframes fly5 {
+  0%   { transform: translate(0,0) rotate(0deg); }
+  35%  { transform: translate(-60px,40px) rotate(-8deg); }
+  65%  { transform: translate(-20px,-60px) rotate(6deg); }
+  100% { transform: translate(0,0) rotate(0deg); }
+}
+@keyframes fly6 {
+  0%   { transform: translate(0,0) rotate(0deg); }
+  25%  { transform: translate(40px,50px) rotate(6deg); }
+  55%  { transform: translate(-40px,80px) rotate(-10deg); }
+  80%  { transform: translate(-70px,10px) rotate(8deg); }
+  100% { transform: translate(0,0) rotate(0deg); }
+}
+
+/* =====================================================================
+   FALLING PETALS
+   Empty by default — script.js spawns/removes .petal divs continuously.
+   ===================================================================== */
+.petals-container {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.petal {
+  position: absolute;
+  top: -24px;
+  border-radius: 50% 0 50% 50%;
+  animation: petalFall linear forwards;
+}
+
+@keyframes petalFall {
+  to {
+    transform: translate(var(--drift, 0px), 110vh) rotate(var(--rotate-end, 540deg));
+    opacity: .25;
+  }
+}
+
+/* =====================================================================
+   CONFETTI (celebration burst on the RSVP page)
+   ===================================================================== */
+.confetti-container {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -10px;
+  animation: confettiFall linear forwards;
+}
+
+.music-particles {
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  overflow: hidden;
+  transition: opacity var(--speed-medium) var(--ease-out);
+}
+
+.music-sparkle {
+  position: absolute;
+  bottom: -12px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-gold);
+  box-shadow: 0 0 18px rgba(212, 175, 55, .75);
+  animation: musicSparkleFloat linear forwards;
+}
+
+@keyframes musicSparkleFloat {
+  to {
+    transform: translate(var(--drift, 0px), -105vh) scale(.25);
+    opacity: 0;
+  }
+}
+
+@keyframes confettiFall {
+  to {
+    transform: translate(var(--drift, 0px), 110vh) rotate(var(--rotate-end, 720deg));
+    opacity: .5;
+  }
+}
+
+.rsvp-popup {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  z-index: 80;
+  transform: translate(-50%, -50%) scale(.78);
+  padding: 22px 34px;
+  border-radius: var(--radius-soft);
+  background: rgba(255, 255, 255, .9);
+  color: var(--primary);
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 5vw, 2rem);
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+  border: 1px solid rgba(212, 175, 55, .35);
+  box-shadow: var(--shadow-soft);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity var(--speed-medium) var(--ease-out),
+    transform var(--speed-medium) var(--ease-out);
+}
+
+.rsvp-popup.is-visible {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* =====================================================================
+   MUSIC DISC PLAYER
+   Circular vinyl/floral disc. It rotates only while music is playing.
+   ===================================================================== */
+.music-toggle,
+.music-disc {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 50;
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--white);
+  background:
+    radial-gradient(circle at center, var(--accent-gold) 0 13%, transparent 14%),
+    repeating-radial-gradient(circle at center, rgba(255, 255, 255, .3) 0 2px, transparent 2px 7px),
+    conic-gradient(from 20deg, var(--primary), var(--accent-gold), var(--accent-green), var(--primary));
+  box-shadow:
+    0 18px 36px -18px rgba(91, 58, 74, .55),
+    0 0 0 6px rgba(255, 255, 255, .52);
+  transition:
+    transform var(--speed-fast) var(--ease-out),
+    box-shadow var(--speed-fast) var(--ease-out),
+    filter var(--speed-fast) var(--ease-out);
+}
+
+.music-disc::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border-radius: inherit;
+  border: 1px solid rgba(255, 255, 255, .46);
+}
+
+.music-disc:hover {
+  transform: translateY(-3px) scale(1.06);
+  filter: saturate(1.12);
+  box-shadow:
+    0 22px 42px -18px rgba(91, 58, 74, .62),
+    0 0 26px rgba(212, 175, 55, .48),
+    0 0 0 6px rgba(255, 255, 255, .62);
+}
+
+.music-disc__rings {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  animation: spinDisc var(--music-disc-speed) linear infinite;
+  animation-play-state: paused;
+}
+
+.music-disc__rings::before,
+.music-disc__rings::after {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border-radius: inherit;
+  border: 1px dashed rgba(255, 255, 255, .55);
+}
+
+.music-disc__rings::after {
+  inset: 22px;
+  border-style: solid;
+  opacity: .7;
+}
+
+.music-disc.playing .music-disc__rings {
+  animation-play-state: running;
+}
+
+.music-disc__center {
+  position: relative;
+  z-index: 2;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(91, 58, 74, .72);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .24);
+}
+
+.music-disc__center svg {
+  width: 15px;
+  height: 15px;
+}
+
+.music-disc__pause,
+.music-disc.playing .music-disc__play {
+  display: none;
+}
+
+.music-disc.playing .music-disc__pause {
+  display: block;
+}
+
+@keyframes spinDisc {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* =====================================================================
+   PAGE DOT NAVIGATION
+   ===================================================================== */
+.page-dots {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+  display: flex;
+  gap: 10px;
+  padding: 9px 16px;
+  background: rgba(255, 255, 255, .55);
+  backdrop-filter: blur(6px);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-soft);
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--secondary);
+  padding: 0;
+  transition: transform var(--speed-fast) var(--ease-out), background var(--speed-fast) var(--ease-out);
+}
+
+.dot:hover { transform: scale(1.3); }
+
+.dot--active { background: var(--accent-gold); transform: scale(1.3); }
+
+/* =====================================================================
+   PAGE SYSTEM
+   All four pages are stacked on top of each other. JavaScript toggles
+   the .page--active class to fade + zoom between them.
+   ===================================================================== */
+#app {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.page {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  width: 100%;
+  padding: 90px 24px 120px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(36px) scale(.9) rotateX(8deg);
+  transform-origin: center;
+  filter: blur(12px);
+  transition:
+    opacity var(--page-transition-duration) var(--ease-in-out),
+    transform var(--page-transition-duration) var(--ease-in-out),
+    filter var(--page-transition-duration) var(--ease-in-out),
+    visibility 0s linear var(--page-transition-duration);
+  z-index: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  perspective: 1200px;
+}
+
+.page--active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0) scale(1) rotateX(0);
+  filter: blur(0);
+  z-index: 2;
+  transition-delay: 0s;
+}
+
+.page--leaving {
+  opacity: 0;
+  visibility: visible;
+  transform: translateY(-34px) scale(1.04) rotateX(-7deg);
+  filter: blur(10px);
+}
+
+body.transition-forward .page--active {
+  animation: cinematicPageEnterForward var(--page-transition-duration) var(--ease-out) both;
+}
+
+body.transition-forward .page--leaving {
+  animation: cinematicPageExitForward var(--page-transition-duration) var(--ease-in-out) both;
+}
+
+body.transition-back .page--active {
+  animation: cinematicPageEnterBack var(--page-transition-duration) var(--ease-out) both;
+}
+
+body.transition-back .page--leaving {
+  animation: cinematicPageExitBack var(--page-transition-duration) var(--ease-in-out) both;
+}
+
+.page::before,
+.page::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.page::before {
+  background:
+    radial-gradient(circle at 50% 48%, rgba(255, 255, 255, .85), transparent 34%),
+    radial-gradient(circle at 50% 48%, rgba(212, 175, 55, .28), transparent 48%);
+  transform: scale(.55);
+}
+
+.page::after {
+  background: linear-gradient(110deg, transparent 26%, rgba(255, 255, 255, .82) 48%, transparent 70%);
+  transform: translateX(-120%) skewX(-12deg);
+}
+
+.page--active::before {
+  animation: pageBloom 900ms var(--ease-out) both;
+}
+
+.page--active::after {
+  animation: pageShimmer 950ms var(--ease-out) both 120ms;
+}
+
+.page-content {
+  transform-style: preserve-3d;
+}
+
+.page--active .page-content {
+  animation: contentEntrance 1000ms var(--ease-out) both;
+}
+
+body.invitation-opening .page--active .hero-content {
+  animation: invitationOpen 1100ms var(--ease-out) both;
+}
+
+body.invitation-opening .ambient-bg::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, .92), rgba(248, 215, 218, .52) 34%, transparent 64%);
+  animation: openingFlash 1200ms var(--ease-out) both;
+}
+
+@keyframes pageBloom {
+  0%   { opacity: .9; transform: scale(.45); }
+  55%  { opacity: .45; transform: scale(1.08); }
+  100% { opacity: 0; transform: scale(1.35); }
+}
+
+@keyframes pageShimmer {
+  0%   { opacity: 0; transform: translateX(-120%) skewX(-12deg); }
+  28%  { opacity: .75; }
+  100% { opacity: 0; transform: translateX(120%) skewX(-12deg); }
+}
+
+@keyframes cinematicPageEnterForward {
+  0% {
+    opacity: 0;
+    transform: translateY(58px) scale(.82) rotateX(11deg);
+    filter: blur(18px);
+  }
+  58% {
+    opacity: 1;
+    transform: translateY(-8px) scale(1.035) rotateX(0);
+    filter: blur(1px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotateX(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes cinematicPageExitForward {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-48px) scale(1.12) rotateX(-8deg);
+    filter: blur(18px);
+  }
+}
+
+@keyframes cinematicPageEnterBack {
+  0% {
+    opacity: 0;
+    transform: translateY(-58px) scale(.84) rotateX(-10deg);
+    filter: blur(18px);
+  }
+  58% {
+    opacity: 1;
+    transform: translateY(8px) scale(1.025) rotateX(0);
+    filter: blur(1px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotateX(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes cinematicPageExitBack {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(46px) scale(1.1) rotateX(8deg);
+    filter: blur(18px);
+  }
+}
+
+@keyframes contentEntrance {
+  0% {
+    opacity: 0;
+    transform: translateY(44px) scale(.92) rotateX(10deg);
+  }
+  62% {
+    opacity: 1;
+    transform: translateY(-8px) scale(1.015) rotateX(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotateX(0);
+  }
+}
+
+@keyframes invitationOpen {
+  0% {
+    opacity: 0;
+    transform: scale(.72) rotateX(16deg);
+    filter: blur(16px);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05) rotateX(0);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotateX(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes openingFlash {
+  0%   { opacity: 0; transform: scale(.35); }
+  34%  { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.45); }
+}
+
+.page-content {
+  position: relative;
+  z-index: 10;
+  max-width: 720px;
+  width: 100%;
+  text-align: center;
+}
+
+/* Staggered fade-up reveal for direct children of any .stagger container.
+   EDIT ANIMATIONS HERE to change reveal speed/stagger delay. */
+.stagger > * {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity var(--speed-slow) var(--ease-out), transform var(--speed-slow) var(--ease-out);
+}
+
+.page--active .stagger > * { opacity: 1; transform: translateY(0); }
+
+.page--active .stagger > *:nth-child(1) { transition-delay: .05s; }
+.page--active .stagger > *:nth-child(2) { transition-delay: .15s; }
+.page--active .stagger > *:nth-child(3) { transition-delay: .25s; }
+.page--active .stagger > *:nth-child(4) { transition-delay: .35s; }
+.page--active .stagger > *:nth-child(5) { transition-delay: .45s; }
+.page--active .stagger > *:nth-child(6) { transition-delay: .55s; }
+.page--active .stagger > *:nth-child(7) { transition-delay: .65s; }
+
+/* =====================================================================
+   BUTTONS
+   ===================================================================== */
+.btn {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: .03em;
+  padding: 16px 38px;
+  border-radius: var(--radius-pill);
+  transition: transform var(--speed-fast) var(--ease-out), box-shadow var(--speed-fast) var(--ease-out), background var(--speed-fast) var(--ease-out);
+}
+
+.btn:active { transform: scale(.96); }
+
+.btn--primary {
+  background: linear-gradient(135deg, var(--primary), var(--accent-gold));
+  color: var(--white);
+  box-shadow: var(--shadow-button);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn--primary:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 16px 32px -10px rgba(212, 175, 55, .65); }
+  .btn--ghost:hover { background: var(--primary); color: var(--white); transform: translateY(-3px); }
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--primary);
+  border: 1.5px solid var(--primary);
+}
+
+.btn--open {
+  font-size: 1.05rem;
+  padding: 20px 48px;
+  position: relative;
+}
+
+.btn--open::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: inherit;
+  border: 1.5px solid var(--accent-gold);
+  opacity: .5;
+  animation: pulseRing 2.6s var(--ease-in-out) infinite;
+}
+
+@keyframes pulseRing {
+  0%   { transform: scale(1); opacity: .5; }
+  100% { transform: scale(1.12); opacity: 0; }
+}
+
+.nav-buttons, .cta-buttons {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+/* =====================================================================
+   DECORATIVE GOLD DIVIDER
+   ===================================================================== */
+.divider { margin: 18px auto; width: 200px; }
+.divider-svg { width: 100%; height: 30px; }
+.divider-svg line, .divider-svg path { stroke: var(--accent-gold); stroke-width: 1.5; fill: none; }
+.divider-svg circle { fill: var(--accent-gold); }
+
+/* =====================================================================
+   PAGE 1 — HERO / OPENING INVITATION
+   ===================================================================== */
+.eyebrow {
+  font-family: var(--font-body);
+  text-transform: uppercase;
+  letter-spacing: .32em;
+  font-size: .72rem;
+  color: var(--accent-gold);
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.hero-title {
+  font-family: var(--font-script); /* EDIT FONT HERE for the big title */
+  font-size: clamp(3.4rem, 9vw, 6.5rem);
+  color: var(--primary);
+  margin: .2em 0 0;
+  text-shadow: 0 6px 30px rgba(216, 167, 177, .45);
+}
+
+.hero-subtitle {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.05rem, 2.4vw, 1.4rem);
+  color: var(--text-muted);
+  margin: .4em 0;
+}
+
+/* =====================================================================
+   PAGE 2 — CELEBRANT INTRODUCTION
+   ===================================================================== */
+.photo-frame {
+  position: relative;
+  width: min(280px, 70vw);
+  aspect-ratio: 1 / 1.2;
+  margin: 0 auto 18px;
+}
+
+.photo-frame__inner {
+  position: absolute;
+  inset: 14px;
+  border-radius: var(--radius-soft);
+  overflow: hidden;
+  background: linear-gradient(160deg, var(--secondary), var(--bg));
+  box-shadow: var(--shadow-soft);
+  border: 2px solid var(--white);
+}
+
+/* If you replace the placeholder with a real <img class="photo-frame__img">,
+   this slow zoom (Ken Burns effect) will automatically apply to it too. */
+.photo-frame__img,
+.photo-placeholder {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: kenBurns 14s var(--ease-in-out) infinite alternate;
+  transition: transform var(--speed-medium) var(--ease-out);
+}
+
+.photo-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--primary);
+}
+
+.photo-placeholder svg { width: 48px; height: 48px; }
+.photo-placeholder span { font-size: .85rem; letter-spacing: .06em; color: var(--text-muted); }
+
+@keyframes kenBurns {
+  from { transform: scale(1); }
+  to   { transform: scale(1.09); }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .photo-frame:hover .photo-frame__img,
+  .photo-frame:hover .photo-placeholder { transform: scale(1.14); }
+}
+
+/* Gold corner flourishes — the site's signature decorative motif.
+   Reused around the photo frame and the event details card. */
+.corner-flourish {
+  position: absolute;
+  width: 46px;
+  height: 46px;
+  color: var(--accent-gold);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  z-index: 2;
+  opacity: .85;
+}
+
+.corner-flourish circle { fill: currentColor; stroke: none; }
+
+.corner-flourish--tl { top: -6px; left: -6px; }
+.corner-flourish--tr { top: -6px; right: -6px; transform: scaleX(-1); }
+.corner-flourish--bl { bottom: -6px; left: -6px; transform: scaleY(-1); }
+.corner-flourish--br { bottom: -6px; right: -6px; transform: scale(-1, -1); }
+
+.celebrant-name {
+  font-family: var(--font-script); /* EDIT FONT HERE for the celebrant's name */
+  font-size: clamp(2.4rem, 6vw, 3.6rem);
+  color: var(--primary);
+  margin: .2em 0 0;
+}
+
+.celebrant-age { font-family: var(--font-display); font-size: 1.1rem; color: var(--text-dark); margin: .2em 0; }
+.celebrant-age span { color: var(--accent-gold); font-weight: 700; font-size: 1.3em; }
+
+.celebrant-date {
+  font-size: .95rem;
+  letter-spacing: .05em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.celebrant-message {
+  font-size: 1.05rem;
+  max-width: 420px;
+  margin: 8px auto 4px;
+  color: var(--text-dark);
+}
+
+/* =====================================================================
+   PAGE 3 — EVENT DETAILS
+   ===================================================================== */
+.section-title {
+  font-family: var(--font-display); /* EDIT FONT HERE for section headings */
+  font-weight: 700;
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  color: var(--text-dark);
+  margin: 0;
+}
+
+.details-card {
+  background: var(--white);
+  border-radius: var(--radius-soft);
+  padding: 28px 22px;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid rgba(212, 175, 55, .25);
+  margin: 8px 0 6px;
+  position: relative;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.detail-item {
+  background: linear-gradient(160deg, var(--bg), var(--secondary) 140%);
+  border-radius: 18px;
+  padding: 20px 14px;
+  transition: transform var(--speed-fast) var(--ease-out), box-shadow var(--speed-fast) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .detail-item:hover { transform: translateY(-6px); box-shadow: var(--shadow-soft); }
+  .detail-item:hover .detail-icon { transform: rotate(-8deg) scale(1.1); }
+}
+
+.detail-item--full { grid-column: 1 / -1; }
+
+.detail-icon {
+  display: inline-flex;
+  width: 38px;
+  height: 38px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--accent-gold);
+  margin-bottom: 8px;
+  transition: transform var(--speed-fast) var(--ease-out);
+  box-shadow: 0 6px 14px -6px rgba(91, 58, 74, .25);
+}
+
+.detail-icon svg { width: 18px; height: 18px; }
+
+.detail-item h3 { font-family: var(--font-display); font-size: 1rem; margin: 0 0 4px; color: var(--text-dark); }
+.detail-item p { margin: 0; font-size: .92rem; color: var(--text-muted); }
+
+/* =====================================================================
+   PAGE 4 — COUNTDOWN + RSVP
+   ===================================================================== */
+.countdown {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 10px 0 6px;
+}
+
+.countdown__item {
+  background: var(--white);
+  border: 1px solid rgba(212, 175, 55, .3);
+  border-radius: 18px;
+  padding: 16px 14px;
+  min-width: 78px;
+  box-shadow: var(--shadow-soft);
+}
+
+.countdown__number {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.9rem;
+  background: linear-gradient(135deg, var(--primary), var(--accent-gold));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.countdown__label {
+  display: block;
+  font-size: .68rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.final-message {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--text-dark);
+  margin: 10px 0;
+}
+
+/* =====================================================================
+   RESPONSIVE — TABLET & MOBILE
+   ===================================================================== */
+@media (max-width: 768px) {
+  .page { padding: 70px 18px 130px; }
+  .detail-grid { grid-template-columns: 1fr; }
+  .countdown { gap: 10px; }
+  .countdown__item { min-width: 68px; padding: 12px 10px; }
+  .butterfly { width: 34px; }
+}
+
+@media (max-width: 480px) {
+  .btn { padding: 14px 28px; font-size: .92rem; }
+  .btn--open { padding: 16px 34px; }
+  .hero-title { font-size: clamp(2.6rem, 14vw, 4rem); }
+  .music-toggle { width: 56px; height: 56px; bottom: 18px; right: 18px; }
+  .page-dots { bottom: 18px; padding: 7px 12px; }
+}
+
+/* =====================================================================
+   ACCESSIBILITY — respect reduced motion preference
+   ===================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .butterfly, .glow, .wing,
+  .photo-frame__img, .photo-placeholder,
+  .btn--open::after, .music-disc.playing .music-disc__rings,
+  .music-sparkle,
+  .opening-card, .opening-card__flap--top,
+  .opening-card__flap--left, .opening-card__flap--right,
+  .opening-card__seal, .opening-card__letter,
+  .opening-sparkles span,
+  body.invitation-opening .opening-scene::before,
+  body.invitation-opening .opening-scene::after,
+  .page--active::before, .page--active::after,
+  .page--active .page-content,
+  body.invitation-opening .page--active .hero-content,
+  body.invitation-opening .ambient-bg::after {
+    animation: none !important;
+  }
+  .page, .stagger > * {
+    transition-duration: 200ms !important;
+    filter: none !important;
+  }
+  body.is-transitioning::after,
+  body.is-transitioning .ambient-bg,
+  body.is-transitioning .butterflies-layer,
+  .dancer-couple,
+  .lady-silhouette,
+  .man-silhouette,
+  .man-arm-raised,
+  .hands,
+  .lady-leg,
+  .lady-shoe {
+    animation: none !important;
+  }
+  .rsvp-popup {
+    transition-duration: 200ms !important;
+  }
+}
+
+/* Added by script.js when reduced motion is detected, to also stop
+   spawning new petals/confetti. */
+body.no-motion .petals-container,
+body.no-motion .butterflies-layer {
+  display: none;
+}
